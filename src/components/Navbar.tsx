@@ -1,91 +1,146 @@
-import React, { useState } from 'react';
-import { Shield, Menu, X, PhoneCall } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Compass, Menu, X, ArrowUp, BookOpen, ListOrdered } from 'lucide-react';
+import { tocItems } from './TableOfContents.tsx';
 
 interface NavbarProps {
-  activeSection?: string;
+  activeId?: string;
 }
 
-export const Navbar: React.FC<NavbarProps> = () => {
+export const Navbar: React.FC<NavbarProps> = ({ activeId }) => {
+  const [readingProgress, setReadingProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
 
-  const navItems = [
-    { label: '第一時間', href: '#first-response' },
-    { label: '求救流程', href: '#sos-decision' },
-    { label: '通報', href: '#dispatch-card' },
-    { label: '通訊', href: '#comm-tools' },
-    { label: '傷患處置', href: '#first-aid' },
-    { label: '等待救援', href: '#waiting-rescue' },
-    { label: '領隊管理', href: '#leader-mgmt' },
-    { label: '情境演練', href: '#scenario-training' },
-    { label: '檢核表', href: '#one-page-checklist' },
-  ];
+  useEffect(() => {
+    const handleScroll = () => {
+      const totalScroll = document.documentElement.scrollTop;
+      const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      if (windowHeight > 0) {
+        const progress = Math.min(100, Math.max(0, (totalScroll / windowHeight) * 100));
+        setReadingProgress(progress);
+      }
+      setShowScrollTop(totalScroll > 400);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
-    <header className="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-slate-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Brand */}
+    <>
+      <header className="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
+        {/* Reading Progress Indicator Bar */}
+        <div
+          className="h-1 bg-gradient-to-r from-amber-500 via-amber-400 to-amber-600 transition-all duration-150"
+          style={{ width: `${readingProgress}%` }}
+          role="progressbar"
+          aria-valuenow={Math.round(readingProgress)}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label="章節閱讀進度"
+        />
+
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+          {/* Brand Left */}
           <a
             href="https://amazon-hike.com/"
-            className="flex items-center gap-3 text-slate-100 hover:text-sky-400 transition-colors focus:outline-none focus:ring-2 focus:ring-sky-500 rounded-lg p-1"
-            aria-label="回首頁：亞馬遜國家山岳協會"
+            className="flex items-center gap-2.5 text-slate-200 hover:text-white transition-colors"
           >
-            <div className="w-9 h-9 rounded-lg bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-400">
-              <Shield className="w-5 h-5" />
+            <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+              <Compass className="w-4 h-4" />
             </div>
-            <span className="font-bold text-sm sm:text-base tracking-wide block leading-tight">
-              亞馬遜國家山岳協會
-            </span>
+            <div className="leading-tight">
+              <span className="text-xs sm:text-sm font-bold block tracking-wide">
+                亞馬遜國家山岳協會
+              </span>
+              <span className="text-[10px] font-mono text-slate-400 hidden sm:block">
+                AMAZON NATIONAL ALPINE ASSOCIATION
+              </span>
+            </div>
           </a>
 
-          {/* Desktop Nav Items */}
-          <nav className="hidden lg:flex items-center gap-1" aria-label="主要章節導覽">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="px-2.5 py-1.5 text-xs xl:text-sm font-medium text-slate-300 hover:text-sky-400 hover:bg-slate-900 rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-sky-500"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-
-          {/* Emergency Badge & Mobile Button */}
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5 px-3 py-1 bg-red-950/60 border border-red-500/40 rounded-full text-red-300 text-xs font-semibold">
-              <PhoneCall className="w-3.5 h-3.5 text-red-400 animate-pulse" />
-              <span>山難求援 119</span>
-            </div>
+          {/* Right Actions */}
+          <div className="flex items-center gap-2">
+            <a
+              href="#table-of-contents"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-slate-300 hover:text-white hover:bg-slate-800 text-xs font-medium transition-colors"
+            >
+              <ListOrdered className="w-3.5 h-3.5 text-amber-400" />
+              <span>目錄</span>
+            </a>
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500"
-              aria-label={mobileMenuOpen ? '關閉選單' : '開啟導覽選單'}
+              className="md:hidden p-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:text-white"
+              aria-label="展開行動版導覽目錄"
               aria-expanded={mobileMenuOpen}
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
-      </div>
 
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden border-b border-slate-800 bg-slate-950 px-4 pt-2 pb-4 space-y-1">
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2.5 rounded-md text-sm font-medium text-slate-200 hover:text-sky-400 hover:bg-slate-900 transition-colors"
-            >
-              {item.label}
-            </a>
-          ))}
-        </div>
+        {/* Mobile Dropdown Nav */}
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t border-slate-800 bg-slate-950 px-4 py-4 space-y-2 shadow-2xl max-h-[75vh] overflow-y-auto">
+            <div className="pb-2 border-b border-slate-800 flex items-center justify-between text-xs text-slate-400">
+              <span className="font-mono">章節快速跳轉 (10 個核心主題)</span>
+              <span className="text-amber-400 font-bold">{Math.round(readingProgress)}% 閱讀完畢</span>
+            </div>
+            <div className="space-y-1 pt-1">
+              {tocItems.map((item) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium ${
+                    activeId === item.id
+                      ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
+                      : 'text-slate-300 hover:bg-slate-900'
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-amber-400 font-bold">{item.num}</span>
+                    <span>{item.title}</span>
+                  </div>
+                </a>
+              ))}
+              <a
+                href="#curriculum-relations"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-slate-400 hover:bg-slate-900 border-t border-slate-800/80 mt-2"
+              >
+                <span>本章與其他章節關係</span>
+              </a>
+              <a
+                href="#key-takeaways"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-amber-300 hover:bg-slate-900 font-bold"
+              >
+                <span>重點整理與系統圖</span>
+              </a>
+            </div>
+          </div>
+        )}
+      </header>
+
+      {/* Floating Back to Top Button */}
+      {showScrollTop && (
+        <button
+          type="button"
+          onClick={scrollToTop}
+          className="fixed bottom-6 right-6 z-30 p-3 rounded-full bg-slate-900/90 border border-amber-500/40 text-amber-400 hover:bg-amber-500 hover:text-slate-950 transition-all shadow-xl backdrop-blur cursor-pointer"
+          aria-label="返回頁面頂部"
+          title="返回頁首"
+        >
+          <ArrowUp className="w-5 h-5" />
+        </button>
       )}
-    </header>
+    </>
   );
 };
