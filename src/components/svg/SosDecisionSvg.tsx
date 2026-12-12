@@ -93,7 +93,7 @@ export const SosDecisionSvg: React.FC<{ className?: string }> = ({ className = '
       <g transform="translate(450, 420)">
         <rect x="-80" y="-25" width="160" height="50" rx="8" fill="#1e293b" stroke="#f59e0b" strokeWidth="1.5" />
         <text x="0" y="-5" fill="#fcd34d" fontSize="12" fontWeight="bold" textAnchor="middle">無法自力移動</text>
-        <text x="0" y="14" fill="#cbd5e1" fontSize="11" textAnchor="middle">就地避難並評估求援</text>
+        <text x="0" y="14" fill="#cbd5e1" fontSize="11" textAnchor="middle">就地避難並立即啟動專業救援</text>
       </g>
 
       {/* Can Safely Retreat */}

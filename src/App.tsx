@@ -21,6 +21,7 @@ import { ScenarioTrainingSection } from './components/ScenarioTrainingSection.ts
 import { OnePageChecklistSection } from './components/OnePageChecklistSection.tsx';
 import { SummarySection } from './components/SummarySection.tsx';
 import { Footer } from './components/Footer.tsx';
+import { SummaryField, FaqAuthor } from './components/UpgradeSections.tsx';
 
 export default function App() {
   return (
@@ -31,6 +32,7 @@ export default function App() {
       <main>
         {/* Hero Section */}
         <HeroSection />
+        <SummaryField />
 
         {/* Section 0: Core Concept & Pipeline */}
         <CoreConceptSection />
@@ -76,6 +78,7 @@ export default function App() {
       </main>
 
       {/* Footer */}
+      <FaqAuthor />
       <Footer />
     </div>
   );

@@ -43,7 +43,7 @@ export const DecisionTreeSection: React.FC = () => {
       ],
     },
     {
-      title: '處置路徑：就地避難並評估求援',
+      title: '處置路徑：就地避難並立即啟動專業救援',
       prompt: '【無法行走】切勿強行勉強傷患行走導致骨折位移穿刺。應搭建帳篷就地避難防失溫，評估通訊、天候與糧食。若無法安全由隊伍自力背負下撤，果斷啟動求援。',
       action: '完成固定與保暖，視情況啟動求援並持續評估。',
       options: [{ label: '進入持續監測回報循環', next: 7, color: 'border-purple-500 text-purple-300' }],
@@ -63,7 +63,7 @@ export const DecisionTreeSection: React.FC = () => {
   ];
 
   return (
-    <section id="decision-tree" className="py-16 bg-slate-950">
+    <section id="decision-tree" className="py-8 bg-slate-950">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-sky-400 text-xs font-semibold">

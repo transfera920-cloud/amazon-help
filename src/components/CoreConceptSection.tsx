@@ -5,7 +5,7 @@ import { ArrowRight, Compass, ShieldAlert } from 'lucide-react';
 
 export const CoreConceptSection: React.FC = () => {
   return (
-    <section id="core-concept" className="py-16 bg-slate-900/50 border-t border-b border-slate-800">
+    <section id="core-concept" className="py-8 bg-slate-900/50 border-t border-b border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center space-y-4">

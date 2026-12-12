@@ -10,7 +10,7 @@ export const FirstResponseSection: React.FC = () => {
   ];
 
   return (
-    <section id="first-response" className="py-16 bg-slate-950">
+    <section id="first-response" className="py-8 bg-slate-950">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-sky-400 text-xs font-semibold">

@@ -4,7 +4,7 @@ import { Clock, HeartHandshake, ShieldCheck, CheckCircle2, AlertCircle } from 'l
 
 export const WaitingRescueSection: React.FC = () => {
   return (
-    <section id="waiting-rescue" className="py-16 bg-slate-950">
+    <section id="waiting-rescue" className="py-8 bg-slate-950">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-sky-400 text-xs font-semibold">

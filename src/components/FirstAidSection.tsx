@@ -12,7 +12,7 @@ export const FirstAidSection: React.FC = () => {
   ];
 
   return (
-    <section id="first-aid" className="py-16 bg-slate-900/50 border-t border-slate-800">
+    <section id="first-aid" className="py-8 bg-slate-900/50 border-t border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/60 border border-red-500/40 text-red-300 text-xs font-semibold">

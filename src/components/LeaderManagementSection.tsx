@@ -19,7 +19,7 @@ export const LeaderManagementSection: React.FC = () => {
   };
 
   return (
-    <section id="leader-mgmt" className="py-16 bg-slate-900/50 border-t border-slate-800">
+    <section id="leader-mgmt" className="py-8 bg-slate-900/50 border-t border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-950/60 border border-sky-500/40 text-sky-400 text-xs font-semibold">

@@ -13,7 +13,7 @@ export const SosDecisionSection: React.FC = () => {
   };
 
   return (
-    <section id="sos-decision" className="py-16 bg-slate-900/60 border-t border-slate-800">
+    <section id="sos-decision" className="py-8 bg-slate-900/60 border-t border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl space-y-3">
