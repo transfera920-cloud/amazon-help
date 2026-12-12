@@ -1,11 +1,11 @@
 {
-  "name": "react-example",
+  "name": "amazon-rescue-ch10",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build && mkdir -p dist/chapter11 && mv dist/index.html dist/assets dist/chapter11/ && ls -la dist",
+    "build": "vite build && mkdir -p dist/chapter10 && mv dist/index.html dist/assets dist/chapter10/ && ls -la dist",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"

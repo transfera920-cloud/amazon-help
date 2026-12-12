@@ -1,6 +1,8 @@
 {
-  "name": "登山緊急應變與野外求生｜山域事故處理與求生能力",
-  "description": "了解登山緊急應變與野外求生，認識山域事故處理、緊急狀況應對與野外求生的基本能力，建立面對突發狀況的應變能力。",
+  "name": "登山求援與應變｜山域事故、緊急處置與求援方法",
+  "description": "了解登山求援與應變，認識山域事故的基本處理、緊急處置與求援方法，建立登山遇到突發狀況時的應變能力。",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

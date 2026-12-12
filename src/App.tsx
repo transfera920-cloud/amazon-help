@@ -1,75 +1,83 @@
-import React, { useState, useEffect } from 'react';
+/**
+ * 亞馬遜國家山岳協會｜登山安全教育知識平台
+ * 第十章：求援與應變
+ */
+
+import React from 'react';
 import { Navbar } from './components/Navbar.tsx';
-import { Hero } from './components/Hero.tsx';
-import { TableOfContents } from './components/TableOfContents.tsx';
-import { Section01to03 } from './components/Section01to03.tsx';
-import { Section04to06 } from './components/Section04to06.tsx';
-import { Section07to10 } from './components/Section07to10.tsx';
-import { CurriculumRelations } from './components/CurriculumRelations.tsx';
-import { KeyTakeaways } from './components/KeyTakeaways.tsx';
+import { HeroSection } from './components/HeroSection.tsx';
+import { CoreConceptSection } from './components/CoreConceptSection.tsx';
+import { FirstResponseSection } from './components/FirstResponseSection.tsx';
+import { SosDecisionSection } from './components/SosDecisionSection.tsx';
+import { RescueTimelineSection } from './components/RescueTimelineSection.tsx';
+import { EmergencyDispatchSection } from './components/EmergencyDispatchSection.tsx';
+import { CommunicationSection } from './components/CommunicationSection.tsx';
+import { FirstAidSection } from './components/FirstAidSection.tsx';
+import { WaitingRescueSection } from './components/WaitingRescueSection.tsx';
+import { LeaderManagementSection } from './components/LeaderManagementSection.tsx';
+import { DecisionTreeSection } from './components/DecisionTreeSection.tsx';
+import { RescueCollabSection } from './components/RescueCollabSection.tsx';
+import { ScenarioTrainingSection } from './components/ScenarioTrainingSection.tsx';
+import { OnePageChecklistSection } from './components/OnePageChecklistSection.tsx';
+import { SummarySection } from './components/SummarySection.tsx';
 import { Footer } from './components/Footer.tsx';
 import { SummaryField, FaqAuthor } from './components/UpgradeSections.tsx';
 
 export default function App() {
-  const [activeSection, setActiveSection] = useState<string>('s1');
-
-  useEffect(() => {
-    const sectionIds = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10'];
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
-
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      {
-        rootMargin: '-20% 0px -70% 0px',
-        threshold: 0,
-      }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <div className="min-h-screen bg-[#121619] text-[#e2e8f0] flex flex-col selection:bg-amber-500 selection:text-slate-950 font-sans">
-      {/* Top sticky navigation with progress bar */}
-      <Navbar activeId={activeSection} />
+    <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-sky-500 selection:text-slate-950">
+      {/* Top Fixed Header with Navigation */}
+      <Navbar />
 
-      {/* Hero Section with H1, Subtitle, and Alpine Vector Visual */}
-      <Hero />
-      <SummaryField />
+      <main>
+        {/* Hero Section */}
+        <HeroSection />
+        <SummaryField />
 
-      {/* Main Educational Article Container */}
-      <main className="flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 space-y-16">
-        {/* Table of Contents Section */}
-        <TableOfContents activeId={activeSection} />
+        {/* Section 0: Core Concept & Pipeline */}
+        <CoreConceptSection />
 
-        {/* Sections 01 to 03 */}
-        <Section01to03 />
+        {/* Section 1: First Response (冷靜、評估、求救) */}
+        <FirstResponseSection />
 
-        {/* Sections 04 to 06 */}
-        <Section04to06 />
+        {/* Section 2: SOS Decision Assistant (SOS 決策樹與互動工具) */}
+        <SosDecisionSection />
 
-        {/* Sections 07 to 10 */}
-        <Section07to10 />
+        {/* Section 3: Rescue Timeline & Environmental Factors */}
+        <RescueTimelineSection />
 
-        {/* Relationship with Other Chapters (Ch 9, 10, 11) */}
-        <CurriculumRelations />
+        {/* Section 4: Emergency Dispatch Card & Generator */}
+        <EmergencyDispatchSection />
 
-        {/* Key Takeaways & Comprehensive Response System Diagram (SVG 11) */}
-        <KeyTakeaways />
+        {/* Section 5: Communication Tools In-Depth Comparison */}
+        <CommunicationSection />
+
+        {/* Section 6: Wilderness First Aid & Hypothermia Prevention */}
+        <FirstAidSection />
+
+        {/* Section 7: Waiting for Rescue (4 Phases & Psychological Management) */}
+        <WaitingRescueSection />
+
+        {/* Section 8: Leader Incident Management (5 Dimensions & Interactive 15-Item Checklist) */}
+        <LeaderManagementSection />
+
+        {/* Section 9: Incident Dynamic Decision Tree (Continuous Re-evaluation Loop) */}
+        <DecisionTreeSection />
+
+        {/* Section 10: Rescue Collaboration (Info Exchange, Handover, Support) */}
+        <RescueCollabSection />
+
+        {/* Section 11: Scenario Training (High-altitude Hypothermia & Trauma) */}
+        <ScenarioTrainingSection />
+
+        {/* Section 12: One-Page Emergency Checklist (Printable / Offline Ready) */}
+        <OnePageChecklistSection />
+
+        {/* Section 13: Summary & Association Closing */}
+        <SummarySection />
       </main>
 
-      {/* Compliant Educational Footer */}
+      {/* Footer */}
       <FaqAuthor />
       <Footer />
     </div>
