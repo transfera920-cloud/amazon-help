@@ -5,8 +5,6 @@ import { AlertTriangle, CheckCircle2, RefreshCcw, ShieldCheck, ThermometerSnowfl
 export const ScenarioTrainingSection: React.FC = () => {
   const [selectedOptId, setSelectedOptId] = useState<string | null>(null);
 
-  const selectedOption = scenarioData.options.find((o) => o.id === selectedOptId);
-
   const getStatusBadge = (status: 'recommended' | 'reassess' | 'high_risk' | 'safer_alternative') => {
     switch (status) {
       case 'recommended':
@@ -147,33 +145,31 @@ export const ScenarioTrainingSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Selected Option Deep Dive Card */}
-        {selectedOption && (
-          <div className="mt-8 p-6 sm:p-8 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl transition-all">
-            {(() => {
-              const badge = getStatusBadge(selectedOption.status);
-              return (
-                <div className="space-y-4">
-                  <div className="flex items-center gap-3">
-                    <span className={`px-3 py-1 rounded-md text-xs font-black tracking-wide ${badge.badgeBg}`}>
-                      {badge.label}
-                    </span>
-                  </div>
-
-                  <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-200 leading-relaxed">
-                    <p className="font-semibold text-slate-100 mb-1">【因果與風險解析】</p>
-                    <p className="text-slate-300">{selectedOption.explanation}</p>
-                  </div>
-
-                  <div className="p-4 rounded-xl bg-sky-950/40 border border-sky-500/40 text-xs sm:text-sm text-sky-200">
-                    <p className="font-semibold text-sky-300 mb-1">【後續正確下一步】</p>
-                    <p>{selectedOption.nextStep}</p>
-                  </div>
+        {/* Option Deep Dive Cards（全部寫進網頁，未選取的先隱藏） */}
+        {scenarioData.options.map((opt) => {
+          const badge = getStatusBadge(opt.status);
+          return (
+            <div key={opt.id} hidden={selectedOptId !== opt.id} className="mt-8 p-6 sm:p-8 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl transition-all">
+              <div className="space-y-4">
+                <div className="flex items-center gap-3">
+                  <span className={`px-3 py-1 rounded-md text-xs font-black tracking-wide ${badge.badgeBg}`}>
+                    {badge.label}
+                  </span>
                 </div>
-              );
-            })()}
-          </div>
-        )}
+
+                <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-200 leading-relaxed">
+                  <p className="font-semibold text-slate-100 mb-1">【因果與風險解析】</p>
+                  <p className="text-slate-300">{opt.explanation}</p>
+                </div>
+
+                <div className="p-4 rounded-xl bg-sky-950/40 border border-sky-500/40 text-xs sm:text-sm text-sky-200">
+                  <p className="font-semibold text-sky-300 mb-1">【後續正確下一步】</p>
+                  <p>{opt.nextStep}</p>
+                </div>
+              </div>
+            </div>
+          );
+        })}
 
         {/* Rigorous Field Guidelines for Hypothermia & Trauma */}
         <div className="mt-12 p-6 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-4">

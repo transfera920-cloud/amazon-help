@@ -104,42 +104,44 @@ export const DecisionTreeSection: React.FC = () => {
             </button>
           </div>
 
-          <div className="mt-6 space-y-4">
-            <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-400 text-xs font-bold border border-sky-500/30">
-                節點 {activeStep + 1} / {steps.length}
-              </span>
-              <h4 className="text-base sm:text-lg font-bold text-slate-100">
-                {steps[activeStep].title}
-              </h4>
-            </div>
-
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed p-4 rounded-xl bg-slate-950 border border-slate-800">
-              {steps[activeStep].prompt}
-            </p>
-
-            {steps[activeStep].action && (
-              <div className="p-3 rounded-lg bg-sky-950/40 border border-sky-500/30 text-xs sm:text-sm text-sky-200">
-                <strong>指導行動：</strong> {steps[activeStep].action}
+          {steps.map((step, sIdx) => (
+            <div key={sIdx} hidden={activeStep !== sIdx} className="mt-6 space-y-4">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-400 text-xs font-bold border border-sky-500/30">
+                  節點 {sIdx + 1} / {steps.length}
+                </span>
+                <h4 className="text-base sm:text-lg font-bold text-slate-100">
+                  {step.title}
+                </h4>
               </div>
-            )}
 
-            <div className="pt-4 border-t border-slate-800/80">
-              <div className="text-xs text-slate-400 mb-2">請選擇現場狀況以繼續演練：</div>
-              <div className="flex flex-wrap gap-3">
-                {steps[activeStep].options.map((opt, oIdx) => (
-                  <button
-                    key={oIdx}
-                    onClick={() => setActiveStep(opt.next)}
-                    className={`px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold bg-slate-950 hover:bg-slate-900 transition-all flex items-center gap-2 ${opt.color}`}
-                  >
-                    <span>{opt.label}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                ))}
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed p-4 rounded-xl bg-slate-950 border border-slate-800">
+                {step.prompt}
+              </p>
+
+              {step.action && (
+                <div className="p-3 rounded-lg bg-sky-950/40 border border-sky-500/30 text-xs sm:text-sm text-sky-200">
+                  <strong>指導行動：</strong> {step.action}
+                </div>
+              )}
+
+              <div className="pt-4 border-t border-slate-800/80">
+                <div className="text-xs text-slate-400 mb-2">請選擇現場狀況以繼續演練：</div>
+                <div className="flex flex-wrap gap-3">
+                  {step.options.map((opt, oIdx) => (
+                    <button
+                      key={oIdx}
+                      onClick={() => setActiveStep(opt.next)}
+                      className={`px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold bg-slate-950 hover:bg-slate-900 transition-all flex items-center gap-2 ${opt.color}`}
+                    >
+                      <span>{opt.label}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>
